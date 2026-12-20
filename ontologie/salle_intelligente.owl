@@ -1,0 +1,1191 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/salle_intelligente.owl"
+         xmlns="http://example.org/salle_intelligente.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://example.org/salle_intelligente.owl"/>
+
+<owl:ObjectProperty rdf:about="#estAfficheDans">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Agent"/>
+  <rdfs:range rdf:resource="#Widget"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#communiqueAvec">
+  <rdfs:domain rdf:resource="#Agent"/>
+  <rdfs:range rdf:resource="#Agent"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#percoit">
+  <rdfs:domain rdf:resource="#AgentContexte"/>
+  <rdfs:range rdf:resource="#Contexte"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#utiliseCapteur">
+  <rdfs:domain rdf:resource="#AgentContexte"/>
+  <rdfs:range rdf:resource="#Capteur"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mesure">
+  <rdfs:domain rdf:resource="#Capteur"/>
+  <rdfs:range rdf:resource="#Contexte"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#offre">
+  <rdfs:domain rdf:resource="#AgentServices"/>
+  <rdfs:range rdf:resource="#Service"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aSituation">
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="#Situation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aModeCommunication">
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="#ModeCommunication"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#conclutSituation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#RegleSituation"/>
+  <rdfs:range rdf:resource="#Situation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#declencheMode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PolitiqueAdaptation"/>
+  <rdfs:range rdf:resource="#ModeCommunication"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#presence">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#agenda">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#niveauSonore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#heure">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#temperature">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#luminosite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#batterie">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#perteReseau">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#latence">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#echecsConsecutifs">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EtatContexte"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#consigneTemperature">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Situation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#eclairageCible">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Situation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#modeNotification">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Situation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#priorite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#exigePresence">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#RegleSituation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#exigeAgenda">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#RegleSituation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sonoreMax">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#RegleSituation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#heureDebut">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#RegleSituation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#heureFin">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#RegleSituation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#intervalleEnvoi">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ModeCommunication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tailleLot">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ModeCommunication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#seuilVariation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ModeCommunication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tentativesMax">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ModeCommunication"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#surIndicateur">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PolitiqueAdaptation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#operateur">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PolitiqueAdaptation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#seuil">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PolitiqueAdaptation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#toleranceTemperature">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Parametres"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#consigneMinEco">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Parametres"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#consigneMaxEco">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Parametres"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#delaiSilenceMax">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Parametres"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#margeHautePrecision">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Parametres"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#batterieMinHautePrecision">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Parametres"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tauxApprentissage">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Parametres"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Agent">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AgentContexte">
+  <rdfs:subClassOf rdf:resource="#Agent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AgentServices">
+  <rdfs:subClassOf rdf:resource="#Agent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Widget">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Contexte">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ContextePhysique">
+  <rdfs:subClassOf rdf:resource="#Contexte"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ContexteUtilisateur">
+  <rdfs:subClassOf rdf:resource="#Contexte"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ContexteSysteme">
+  <rdfs:subClassOf rdf:resource="#Contexte"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EtatContexte">
+  <rdfs:subClassOf rdf:resource="#Contexte"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Capteur">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Situation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Service">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ModeCommunication">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PolitiqueAdaptation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RegleSituation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Parametres">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#WidgetContexte">
+  <rdf:type rdf:resource="#Widget"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Widget web n°1 (port 5001)</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WidgetServices">
+  <rdf:type rdf:resource="#Widget"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Widget web n°2 (port 5002)</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#agentContexte">
+  <rdf:type rdf:resource="#AgentContexte"/>
+  <estAfficheDans rdf:resource="#WidgetContexte"/>
+  <communiqueAvec rdf:resource="#agentServices"/>
+  <percoit rdf:resource="#ctxTemperature"/>
+  <percoit rdf:resource="#ctxLuminosite"/>
+  <percoit rdf:resource="#ctxHeure"/>
+  <percoit rdf:resource="#ctxAgenda"/>
+  <percoit rdf:resource="#ctxBatterie"/>
+  <percoit rdf:resource="#ctxPresence"/>
+  <percoit rdf:resource="#ctxNiveauSonore"/>
+  <percoit rdf:resource="#ctxReseau"/>
+  <utiliseCapteur rdf:resource="#microphone"/>
+  <utiliseCapteur rdf:resource="#capteurTemperature"/>
+  <utiliseCapteur rdf:resource="#capteurPresencePIR"/>
+  <utiliseCapteur rdf:resource="#capteurLuminosite"/>
+  <utiliseCapteur rdf:resource="#horloge"/>
+  <utiliseCapteur rdf:resource="#sondeReseau"/>
+  <utiliseCapteur rdf:resource="#jaugeBatterie"/>
+  <utiliseCapteur rdf:resource="#calendrier"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Perçoit et interprète le contexte</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#agentServices">
+  <rdf:type rdf:resource="#AgentServices"/>
+  <estAfficheDans rdf:resource="#WidgetServices"/>
+  <communiqueAvec rdf:resource="#agentContexte"/>
+  <offre rdf:resource="#ServiceConfortThermique"/>
+  <offre rdf:resource="#ServiceEclairageAdaptatif"/>
+  <offre rdf:resource="#ServiceNotificationsDiscretes"/>
+  <offre rdf:resource="#ServiceEconomieEnergie"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rend les services à l'utilisateur</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ctxTemperature">
+  <rdf:type rdf:resource="#ContextePhysique"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ctxLuminosite">
+  <rdf:type rdf:resource="#ContextePhysique"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ctxNiveauSonore">
+  <rdf:type rdf:resource="#ContextePhysique"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ctxPresence">
+  <rdf:type rdf:resource="#ContexteUtilisateur"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ctxAgenda">
+  <rdf:type rdf:resource="#ContexteUtilisateur"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ctxHeure">
+  <rdf:type rdf:resource="#ContexteUtilisateur"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ctxBatterie">
+  <rdf:type rdf:resource="#ContexteSysteme"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ctxReseau">
+  <rdf:type rdf:resource="#ContexteSysteme"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#capteurTemperature">
+  <rdf:type rdf:resource="#Capteur"/>
+  <mesure rdf:resource="#ctxTemperature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#capteurLuminosite">
+  <rdf:type rdf:resource="#Capteur"/>
+  <mesure rdf:resource="#ctxLuminosite"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#microphone">
+  <rdf:type rdf:resource="#Capteur"/>
+  <mesure rdf:resource="#ctxNiveauSonore"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#capteurPresencePIR">
+  <rdf:type rdf:resource="#Capteur"/>
+  <mesure rdf:resource="#ctxPresence"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#calendrier">
+  <rdf:type rdf:resource="#Capteur"/>
+  <mesure rdf:resource="#ctxAgenda"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#horloge">
+  <rdf:type rdf:resource="#Capteur"/>
+  <mesure rdf:resource="#ctxHeure"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#jaugeBatterie">
+  <rdf:type rdf:resource="#Capteur"/>
+  <mesure rdf:resource="#ctxBatterie"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sondeReseau">
+  <rdf:type rdf:resource="#Capteur"/>
+  <mesure rdf:resource="#ctxReseau"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ServiceConfortThermique">
+  <rdf:type rdf:resource="#Service"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chauffage ou climatisation automatique</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ServiceEclairageAdaptatif">
+  <rdf:type rdf:resource="#Service"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lampe réglée selon la lumière naturelle</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ServiceNotificationsDiscretes">
+  <rdf:type rdf:resource="#Service"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Notifications différées pendant la concentration</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ServiceEconomieEnergie">
+  <rdf:type rdf:resource="#Service"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mise en veille en l'absence de l'utilisateur</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Absent">
+  <rdf:type rdf:resource="#Situation"/>
+  <eclairageCible rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</eclairageCible>
+  <modeNotification rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Differe</modeNotification>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Personne dans la salle : mode économie d'énergie</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Concentration">
+  <rdf:type rdf:resource="#Situation"/>
+  <eclairageCible rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</eclairageCible>
+  <modeNotification rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Silencieux</modeNotification>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Travail personnel au calme : ne pas déranger</description>
+  <consigneTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.0</consigneTemperature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Reunion">
+  <rdf:type rdf:resource="#Situation"/>
+  <eclairageCible rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">400.0</eclairageCible>
+  <modeNotification rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Silencieux</modeNotification>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Réunion prévue à l'agenda : ne pas déranger</description>
+  <consigneTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.0</consigneTemperature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Repos">
+  <rdf:type rdf:resource="#Situation"/>
+  <eclairageCible rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</eclairageCible>
+  <modeNotification rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Differe</modeNotification>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Soirée ou nuit : ambiance tamisée</description>
+  <consigneTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.0</consigneTemperature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Disponible">
+  <rdf:type rdf:resource="#Situation"/>
+  <eclairageCible rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">300.0</eclairageCible>
+  <modeNotification rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Normal</modeNotification>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Utilisateur présent et disponible</description>
+  <consigneTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">23.0</consigneTemperature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RS_Absence">
+  <rdf:type rdf:resource="#RegleSituation"/>
+  <conclutSituation rdf:resource="#Absent"/>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</priorite>
+  <exigePresence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</exigePresence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RS_Reunion">
+  <rdf:type rdf:resource="#RegleSituation"/>
+  <conclutSituation rdf:resource="#Reunion"/>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</priorite>
+  <exigePresence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</exigePresence>
+  <exigeAgenda rdf:datatype="http://www.w3.org/2001/XMLSchema#string">reunion</exigeAgenda>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RS_Concentration">
+  <rdf:type rdf:resource="#RegleSituation"/>
+  <conclutSituation rdf:resource="#Concentration"/>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</priorite>
+  <exigePresence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</exigePresence>
+  <exigeAgenda rdf:datatype="http://www.w3.org/2001/XMLSchema#string">travail</exigeAgenda>
+  <sonoreMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</sonoreMax>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RS_Repos">
+  <rdf:type rdf:resource="#RegleSituation"/>
+  <conclutSituation rdf:resource="#Repos"/>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</priorite>
+  <exigePresence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</exigePresence>
+  <heureDebut rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</heureDebut>
+  <heureFin rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</heureFin>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RS_ParDefaut">
+  <rdf:type rdf:resource="#RegleSituation"/>
+  <conclutSituation rdf:resource="#Disponible"/>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</priorite>
+  <exigePresence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</exigePresence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModeNormal">
+  <rdf:type rdf:resource="#ModeCommunication"/>
+  <intervalleEnvoi rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</intervalleEnvoi>
+  <tailleLot rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</tailleLot>
+  <seuilVariation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</seuilVariation>
+  <tentativesMax rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</tentativesMax>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Envoi chaque seconde</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModeHautePrecision">
+  <rdf:type rdf:resource="#ModeCommunication"/>
+  <intervalleEnvoi rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</intervalleEnvoi>
+  <tailleLot rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</tailleLot>
+  <seuilVariation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</seuilVariation>
+  <tentativesMax rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</tentativesMax>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Envoi rapide demandé par l'Agent Services</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModeEconomie">
+  <rdf:type rdf:resource="#ModeCommunication"/>
+  <intervalleEnvoi rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</intervalleEnvoi>
+  <tailleLot rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</tailleLot>
+  <seuilVariation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</seuilVariation>
+  <tentativesMax rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</tentativesMax>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Batterie faible : envoi rare, seulement si changement</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModeDegrade">
+  <rdf:type rdf:resource="#ModeCommunication"/>
+  <intervalleEnvoi rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</intervalleEnvoi>
+  <tailleLot rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</tailleLot>
+  <seuilVariation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</seuilVariation>
+  <tentativesMax rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</tentativesMax>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Réseau dégradé : messages regroupés par lots</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModeDeconnecte">
+  <rdf:type rdf:resource="#ModeCommunication"/>
+  <intervalleEnvoi rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</intervalleEnvoi>
+  <tailleLot rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</tailleLot>
+  <seuilVariation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</seuilVariation>
+  <tentativesMax rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</tentativesMax>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pair injoignable : stockage local puis renvoi</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P_PairInjoignable">
+  <rdf:type rdf:resource="#PolitiqueAdaptation"/>
+  <declencheMode rdf:resource="#ModeDeconnecte"/>
+  <surIndicateur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">echecs_consecutifs</surIndicateur>
+  <operateur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">&gt;=</operateur>
+  <seuil rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</seuil>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</priorite>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P_BatterieFaible">
+  <rdf:type rdf:resource="#PolitiqueAdaptation"/>
+  <declencheMode rdf:resource="#ModeEconomie"/>
+  <surIndicateur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">batterie</surIndicateur>
+  <operateur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">&lt;</operateur>
+  <seuil rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</seuil>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</priorite>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P_PertesReseau">
+  <rdf:type rdf:resource="#PolitiqueAdaptation"/>
+  <declencheMode rdf:resource="#ModeDegrade"/>
+  <surIndicateur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">perte_reseau</surIndicateur>
+  <operateur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">&gt;</operateur>
+  <seuil rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</seuil>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</priorite>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P_LatenceElevee">
+  <rdf:type rdf:resource="#PolitiqueAdaptation"/>
+  <declencheMode rdf:resource="#ModeDegrade"/>
+  <surIndicateur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">latence</surIndicateur>
+  <operateur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">&gt;</operateur>
+  <seuil rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">800.0</seuil>
+  <priorite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</priorite>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#parametres">
+  <rdf:type rdf:resource="#Parametres"/>
+  <toleranceTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</toleranceTemperature>
+  <consigneMinEco rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</consigneMinEco>
+  <consigneMaxEco rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">27.0</consigneMaxEco>
+  <delaiSilenceMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</delaiSilenceMax>
+  <margeHautePrecision rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.2</margeHautePrecision>
+  <batterieMinHautePrecision rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</batterieMinHautePrecision>
+  <tauxApprentissage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</tauxApprentissage>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#etatExemple">
+  <rdf:type rdf:resource="#EtatContexte"/>
+  <presence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</presence>
+  <agenda rdf:datatype="http://www.w3.org/2001/XMLSchema#string">travail</agenda>
+  <niveauSonore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.0</niveauSonore>
+  <heure rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</heure>
+  <temperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">26.0</temperature>
+  <luminosite rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">200.0</luminosite>
+  <batterie rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</batterie>
+  <perteReseau rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</perteReseau>
+  <latence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</latence>
+  <echecsConsecutifs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</echecsConsecutifs>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#c"/>
+
+<swrl:Variable rdf:about="urn:swrl#s"/>
+
+<swrl:Variable rdf:about="urn:swrl#h"/>
+
+<swrl:Variable rdf:about="urn:swrl#v"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#latence"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:resource="urn:swrl#v"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#v"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">800.0</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aModeCommunication"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#ModeDegrade"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#perteReseau"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:resource="urn:swrl#v"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#v"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aModeCommunication"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#ModeDegrade"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#batterie"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:resource="urn:swrl#v"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#v"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aModeCommunication"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#ModeEconomie"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#echecsConsecutifs"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:resource="urn:swrl#v"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#v"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aModeCommunication"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#ModeDeconnecte"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#presence"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#heure"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#h"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:BuiltinAtom>
+                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                      <swrl:arguments>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="urn:swrl#h"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                              <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</rdf:first>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </swrl:arguments>
+                    </swrl:BuiltinAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aSituation"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#Repos"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#presence"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#heure"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#h"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:BuiltinAtom>
+                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                      <swrl:arguments>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="urn:swrl#h"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                              <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</rdf:first>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </swrl:arguments>
+                    </swrl:BuiltinAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aSituation"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#Repos"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#presence"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#agenda"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                  <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">travail</swrl:argument2>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#niveauSonore"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#s"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#s"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aSituation"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#Concentration"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#presence"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#agenda"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                  <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">reunion</swrl:argument2>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aSituation"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#Reunion"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EtatContexte"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#presence"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#aSituation"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="#Absent"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+
+</rdf:RDF>

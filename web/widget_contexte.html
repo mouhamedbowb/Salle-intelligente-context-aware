@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Widget 1 : Agent Contexte</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="entete">
+  <div>
+    <h1>Widget 1 · Agent Contexte</h1>
+    <div class="sous">Acquisition, interprétation et diffusion du contexte</div>
+  </div>
+  <span id="mode" class="badge">…</span>
+</div>
+
+<div class="grille">
+  <section class="carte">
+    <h2>Situation déduite</h2>
+    <div id="situation" class="grand">…</div>
+    <div id="desc-situation" class="sous"></div>
+    <div class="sous" style="margin-top:6px">Règle appliquée : <b id="regle"></b></div>
+  </section>
+
+  <section class="carte">
+    <h2>Communication (auto-adaptée)</h2>
+    <dl>
+      <dt>Mode</dt><dd id="desc-mode"></dd>
+      <dt>Intervalle / lot</dt><dd id="params-mode"></dd>
+      <dt>Pertes / latence mesurées</dt><dd id="qualite"></dd>
+      <dt>Échecs consécutifs</dt><dd id="echecs"></dd>
+      <dt>Contextes en attente</dt><dd id="tampon"></dd>
+      <dt>Politiques actives</dt><dd id="symptomes"></dd>
+    </dl>
+  </section>
+
+  <section class="carte">
+    <h2>Contexte utilisateur</h2>
+    <label>Présence
+      <select data-capteur="presence"><option value="true">présent</option><option value="false">absent</option></select><span></span></label>
+    <label>Agenda
+      <select data-capteur="agenda">
+        <option value="aucun">aucun événement</option><option value="travail">travail personnel</option>
+        <option value="reunion">réunion</option></select><span></span></label>
+    <label>Heure <input type="range" min="0" max="23" step="1" data-capteur="heure"><output></output></label>
+  </section>
+
+  <section class="carte">
+    <h2>Contexte physique</h2>
+    <label>Temp. intérieure <input type="range" min="10" max="35" step="0.1" data-capteur="temperature"><output></output></label>
+    <label>Temp. extérieure <input type="range" min="0" max="45" step="0.5" data-capteur="temperature_ext"><output></output></label>
+    <label>Lumière naturelle <input type="range" min="0" max="800" step="10" data-capteur="luminosite"><output></output></label>
+    <label>Niveau sonore <input type="range" min="20" max="90" step="1" data-capteur="niveau_sonore"><output></output></label>
+    <div class="sous">Climatisation (reçue du widget 2) : <b id="clim"></b></div>
+  </section>
+
+  <section class="carte large">
+    <h2>Contexte système (pour tester l'adaptation)</h2>
+    <div class="grille">
+      <div>
+        <label>Batterie <input type="range" min="0" max="100" step="1" data-capteur="batterie"><output></output></label>
+        <label>Décharge auto <select data-capteur="decharge_auto"><option value="true">oui</option><option value="false">non</option></select><span></span></label>
+      </div>
+      <div>
+        <label>Perte réseau <input type="range" min="0" max="90" step="5" data-capteur="perte_reseau"><output></output></label>
+        <label>Latence réseau <input type="range" min="0" max="1500" step="50" data-capteur="latence_reseau"><output></output></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="carte">
+    <h2>Boucle MAPE-K</h2>
+    <div id="mapek" class="journal"></div>
+  </section>
+  <section class="carte">
+    <h2>Messages ACL</h2>
+    <div id="acl" class="journal"></div>
+  </section>
+</div>
+
+<script>
+const unites = {heure: " h", temperature: " °C", temperature_ext: " °C", luminosite: " lx",
+                niveau_sonore: " dB", batterie: " %", perte_reseau: " %", latence_reseau: " ms"};
+const couleursMode = {ModeNormal: "vert", ModeHautePrecision: "violet", ModeEconomie: "orange",
+                      ModeDegrade: "orange", ModeDeconnecte: "rouge"};
+let enEdition = null;
+
+function envoyer(cle, valeur) {
+  fetch("/api/capteurs", {method: "POST", headers: {"Content-Type": "application/json"},
+                          body: JSON.stringify({[cle]: valeur})});
+}
+document.querySelectorAll("[data-capteur]").forEach(el => {
+  const cle = el.dataset.capteur;
+  el.addEventListener("input", () => {
+    enEdition = cle;
+    if (el.nextElementSibling && el.nextElementSibling.tagName === "OUTPUT")
+      el.nextElementSibling.textContent = el.value + (unites[cle] || "");
+    envoyer(cle, el.type === "range" ? Number(el.value) : el.value);
+  });
+  el.addEventListener("change", () => { enEdition = null; });
+});
+
+function afficherValeur(cle, valeur) {
+  const el = document.querySelector(`[data-capteur="${cle}"]`);
+  if (!el || enEdition === cle) return;
+  el.value = String(valeur);
+  if (el.nextElementSibling && el.nextElementSibling.tagName === "OUTPUT") {
+    const v = typeof valeur === "number" && !Number.isInteger(valeur) ? valeur.toFixed(1) : valeur;
+    el.nextElementSibling.textContent = v + (unites[cle] || "");
+  }
+}
+
+function journalMapek(liste) {
+  return liste.length ? liste.map(e =>
+    `<div>${e.heure} <span class="etape ${e.etape}">${e.etape}</span>${e.texte}</div>`).join("")
+    : '<div class="vide">aucune adaptation pour le moment</div>';
+}
+function journalAcl(liste) {
+  return liste.length ? liste.map(e =>
+    `<div>${e.heure} ${e.sens} <span class="perf">${e.performative}</span> ${e.resume} · <i>${e.statut}</i></div>`).join("")
+    : '<div class="vide">aucun message</div>';
+}
+
+async function rafraichir() {
+  try {
+    const s = await (await fetch("/api/etat")).json();
+    for (const [cle, val] of Object.entries(s.capteurs)) afficherValeur(cle, val);
+    afficherValeur("perte_reseau", s.reseau.perte_simulee);
+    afficherValeur("latence_reseau", s.reseau.latence_simulee);
+    document.getElementById("situation").textContent = s.situation;
+    document.getElementById("desc-situation").textContent = s.description_situation;
+    document.getElementById("regle").textContent = s.regle;
+    const m = document.getElementById("mode");
+    m.textContent = s.mode; m.className = "badge " + (couleursMode[s.mode] || "");
+    document.getElementById("desc-mode").textContent = s.description_mode;
+    document.getElementById("params-mode").textContent =
+      `${s.params_mode.intervalle} s / ${s.params_mode.taille_lot} msg` +
+      (s.params_mode.seuil_variation ? `, si Δ ≥ ${s.params_mode.seuil_variation} °C` : "");
+    document.getElementById("qualite").textContent =
+      `${s.reseau.perte_observee} % / ${s.reseau.latence_observee} ms`;
+    document.getElementById("echecs").textContent = s.reseau.echecs_consecutifs;
+    document.getElementById("tampon").textContent = s.tampon;
+    document.getElementById("symptomes").textContent =
+      s.symptomes.join(", ") || (s.haute_precision_demandee ? "haute précision demandée" : "aucune");
+    document.getElementById("clim").textContent = s.etat_actionneurs.climatisation;
+    document.getElementById("mapek").innerHTML = journalMapek(s.journal_mapek);
+    document.getElementById("acl").innerHTML = journalAcl(s.journal_acl);
+  } catch (e) { document.getElementById("mode").textContent = "agent arrêté"; }
+}
+rafraichir(); setInterval(rafraichir, 700);
+</script>
+</body>
+</html>

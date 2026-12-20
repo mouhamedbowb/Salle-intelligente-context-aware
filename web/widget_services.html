@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Widget 2 : Agent Services</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="entete">
+  <div>
+    <h1>Widget 2 · Agent Services</h1>
+    <div class="sous">Services rendus à l'utilisateur sans qu'il ait à les demander</div>
+  </div>
+  <span id="mode" class="badge">…</span>
+</div>
+
+<div class="grille">
+  <section class="carte">
+    <h2>Situation reçue</h2>
+    <div id="situation" class="grand">en attente…</div>
+    <div class="sous">Dernier contexte reçu il y a <b id="silence">–</b></div>
+    <div class="sous">Haute précision : <b id="hp"></b></div>
+  </section>
+
+  <section class="carte">
+    <h2>S1 · Confort thermique</h2>
+    <div id="clim" class="grand">–</div>
+    <dl>
+      <dt>Température</dt><dd id="temp">–</dd>
+      <dt>Consigne</dt><dd id="consigne">–</dd>
+    </dl>
+    <div class="boutons" style="margin-top:8px">
+      <button onclick="corriger(-0.5)">− 0,5 °C</button>
+      <button onclick="corriger(0.5)">+ 0,5 °C</button>
+      <span class="sous" style="align-self:center">correction = apprentissage</span>
+    </div>
+  </section>
+
+  <section class="carte">
+    <h2>S2 · Éclairage adaptatif</h2>
+    <div id="lampe" class="grand">–</div>
+    <div class="jauge"><div id="jauge-lampe" style="width:0%"></div></div>
+    <div class="sous" style="margin-top:6px">Lumière naturelle : <span id="lux">–</span></div>
+  </section>
+
+  <section class="carte">
+    <h2>S3 · Notifications discrètes</h2>
+    <div>Mode : <span id="notif-mode" class="badge">–</span> · en attente : <b id="notif-attente">0</b></div>
+    <div class="boutons" style="margin:10px 0">
+      <button onclick="notifier(false)">Simuler un message</button>
+      <button onclick="notifier(true)">Simuler un message urgent</button>
+    </div>
+    <div id="notifs" style="max-height:130px;overflow-y:auto"></div>
+  </section>
+
+  <section class="carte">
+    <h2>Préférences apprises (K)</h2>
+    <dl id="prefs"></dl>
+    <div class="boutons" style="margin-top:8px"><button onclick="oublier()">Oublier les préférences</button></div>
+  </section>
+
+  <section class="carte">
+    <h2>Test de robustesse</h2>
+    <p class="sous" style="margin-top:0">Simule une panne de ce widget : l'Agent Contexte ne peut plus le joindre
+      et doit s'adapter (stockage puis renvoi).</p>
+    <button id="btn-panne" onclick="basculerPanne()">Simuler une panne</button>
+  </section>
+
+  <section class="carte">
+    <h2>Boucle MAPE-K</h2>
+    <div id="mapek" class="journal"></div>
+  </section>
+  <section class="carte">
+    <h2>Messages ACL</h2>
+    <div id="acl" class="journal"></div>
+  </section>
+</div>
+
+<script>
+let etat = null;
+const post = (url, corps) => fetch(url, {method: "POST", headers: {"Content-Type": "application/json"},
+                                         body: JSON.stringify(corps)}).then(rafraichir);
+const corriger = d => post("/api/consigne", {delta: d});
+const oublier = () => post("/api/oublier_preferences", {});
+const basculerPanne = () => post("/api/panne", {en_panne: !etat.en_panne});
+let compteur = 0;
+const notifier = urgente => post("/api/notification",
+  {urgente, texte: urgente ? `Alerte n°${++compteur} : réunion avancée` : `Message n°${++compteur} d'un collègue`});
+
+
+function journalMapek(liste) {
+  return liste.length ? liste.map(e =>
+    `<div>${e.heure} <span class="etape ${e.etape}">${e.etape}</span>${e.texte}</div>`).join("")
+    : '<div class="vide">aucune adaptation pour le moment</div>';
+}
+function journalAcl(liste) {
+  return liste.length ? liste.map(e =>
+    `<div>${e.heure} ${e.sens} <span class="perf">${e.performative}</span> ${e.resume} · <i>${e.statut}</i></div>`).join("")
+    : '<div class="vide">aucun message</div>';
+}
+
+async function rafraichir() {
+  try {
+    etat = await (await fetch("/api/etat")).json();
+  } catch (e) { document.getElementById("mode").textContent = "agent arrêté"; return; }
+  const s = etat, sv = s.services, ctx = s.contexte;
+  const m = document.getElementById("mode");
+  m.textContent = s.en_panne ? "Panne simulée" : (s.mode_service === "Connecte" ? "Connecté" : "Autonome");
+  m.className = "badge " + (s.en_panne ? "rouge" : s.mode_service === "Connecte" ? "vert" : "orange");
+  document.getElementById("btn-panne").textContent = s.en_panne ? "Rétablir le widget" : "Simuler une panne";
+  document.getElementById("btn-panne").className = s.en_panne ? "primaire" : "danger";
+  document.getElementById("situation").textContent = sv.situation || "en attente…";
+  document.getElementById("silence").textContent = s.silence === null ? "–" : s.silence + " s";
+  document.getElementById("hp").textContent = s.haute_precision;
+  document.getElementById("clim").textContent = sv.climatisation;
+  document.getElementById("temp").textContent = ctx ? ctx.mesures.temperature.toFixed(1) + " °C" : "–";
+  document.getElementById("consigne").textContent = sv.consigne === null ? "aucune (salle vide)" : sv.consigne + " °C";
+  document.getElementById("lampe").textContent = sv.lampe + " %";
+  document.getElementById("jauge-lampe").style.width = sv.lampe + "%";
+  document.getElementById("lux").textContent = ctx ? ctx.mesures.luminosite + " lx" : "–";
+  const nm = document.getElementById("notif-mode");
+  nm.textContent = sv.notifications; nm.className = "badge " + (sv.notifications === "Normal" ? "vert" : "violet");
+  document.getElementById("notif-attente").textContent = s.notifications_en_attente.length;
+  document.getElementById("notifs").innerHTML = s.notifications_livrees.length
+    ? s.notifications_livrees.map(n => `<div class="notif ${n.urgente ? "urgente" : ""}">${n.texte}
+        <div class="sous">reçue ${n.recue} · livraison ${n.livraison}</div></div>`).join("")
+    : '<div class="vide">aucune notification livrée</div>';
+  document.getElementById("prefs").innerHTML = Object.entries(s.consignes_ontologie)
+    .filter(([, v]) => v !== null)
+    .map(([sit, v]) => `<dt>${sit}</dt><dd>${s.preferences[sit] !== undefined
+        ? `<b>${s.preferences[sit]} °C</b> (ontologie : ${v})` : `${v} °C (ontologie)`}</dd>`).join("");
+  document.getElementById("mapek").innerHTML = journalMapek(s.journal_mapek);
+  document.getElementById("acl").innerHTML = journalAcl(s.journal_acl);
+}
+rafraichir(); setInterval(rafraichir, 700);
+</script>
+</body>
+</html>

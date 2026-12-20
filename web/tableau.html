@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Salle intelligente : tableau de bord</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #eef1f5; }
+  header { padding: 14px 24px; background: #1d2a3a; color: #fff; display: flex; align-items: baseline; gap: 16px; }
+  header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+  header span { font-size: 13px; color: #b9c4d2; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; height: calc(100vh - 80px); }
+  iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #fff;
+           box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; height: auto; } iframe { height: 900px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Salle intelligente context-aware</h1>
+  <span>Widget 1 : Agent Contexte (port 5001) &nbsp;⇄&nbsp; messages ACL &nbsp;⇄&nbsp; Widget 2 : Agent Services (port 5002)</span>
+</header>
+<main>
+  <iframe id="w1" title="Agent Contexte"></iframe>
+  <iframe id="w2" title="Agent Services"></iframe>
+</main>
+<script>
+  const h = location.hostname;
+  document.getElementById("w1").src = `http://${h}:5001/`;
+  document.getElementById("w2").src = `http://${h}:5002/`;
+</script>
+</body>
+</html>
